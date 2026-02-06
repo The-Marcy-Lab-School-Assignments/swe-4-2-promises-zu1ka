@@ -30,6 +30,9 @@ const getStoryCallbackHell = (callback) => {
 };
 
 
+
+
+
 // TODO: Rewrite using promise chaining - read files sequentially
 // Hints:
 // - fs.readFile(path, 'utf-8') returns a promise that resolves to the file contents
@@ -37,21 +40,37 @@ const getStoryCallbackHell = (callback) => {
 // - Each .then() should: read the next file, push to storyParts, return the next read
 // - The final .then() should join and return the complete story
 // - Don't forget .catch() for error handling!
-const readFileSequentially = () => {
+// 
+
+
+function readFileSequentially() {
   const storyParts = [];
-  return fs.readFile(getPath('story-part-1.txt'), 'utf-8')
+
+  return fs.readFile('data/story-part-1.txt', 'utf-8')
     .then((part1) => {
+      storyParts.push(part1);
+      return fs.readFile('data/story-part-2.txt', 'utf-8');
     })
     .then((part2) => {
+      storyParts.push(part2);
+      return fs.readFile('data/story-part-3.txt', 'utf-8');
     })
     .then((part3) => {
+      storyParts.push(part3);
+      return fs.readFile('data/story-part-4.txt', 'utf-8');
     })
     .then((part4) => {
+      storyParts.push(part4);
+      return storyParts.join('\n');
     })
     .catch((err) => {
       console.error(err);
     });
-};
+
+}
+
+
+// readFileSequentially().then(console.log);
 
 // TODO: Rewrite using Promise.all - read all files in parallel
 // Hints:
@@ -60,6 +79,24 @@ const readFileSequentially = () => {
 // - Use .then() to join the parts after Promise.all resolves
 // - Don't forget .catch() for error handling!
 const readFilesParallel = () => {
+
+  const fs = require('fs/promises');
+
+  const files = [
+    'data/story-part-1.txt',
+    'data/story-part-2.txt',
+    'data/story-part-3.txt',
+    'data/story-part-4.txt'
+  ];
+
+  return Promise.all(files.map(file => fs.readFile(file, 'utf-8')))
+    .then((parts) => {
+      return parts.join('\n');
+    })
+    .catch((err) => {
+      console.error(err);
+    });
+
 };
 
 module.exports = {
